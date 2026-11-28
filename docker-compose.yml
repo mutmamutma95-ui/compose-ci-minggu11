@@ -1,39 +1,39 @@
 services:
   db:
     image: mariadb:11
-    container_name: wp_db
+    container_name: mutma_db
     restart: unless-stopped
     environment:
-      MARIADB_DATABASE: ${DB_NAME}
-      MARIADB_USER: ${DB_USER}
-      MARIADB_PASSWORD: ${DB_PASSWORD}
-      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MARIADB_DATABASE: wordpress_kelompok06
+      MARIADB_USER: wp_kelompok06
+      MARIADB_PASSWORD: wp_kelompok06123
+      MARIADB_ROOT_PASSWORD: rootpass123
     volumes:
-      - db_data:/var/lib/mysql
+      - mutma_db_data:/var/lib/mysql
     networks:
-      - wp_net
+      - mutma_net
 
   wordpress:
     image: wordpress:latest
-    container_name: wp_app
+    container_name: mutma_wp
     restart: unless-stopped
     depends_on:
       - db
     ports:
-      - "8080:80"
+      - "8081:80"
     environment:
-    WORDPRESS_DB_HOST: db:3306
-    WORDPRESS_DB_NAME: ${DB_NAME}
-    WORDPRESS_DB_USER: ${DB_USER}
-    WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
-  volumes:
-      - wp_data:/var/www/html
-  networks:
-      - wp_net
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: wordpress_kelompok06
+      WORDPRESS_DB_USER: wp_kelompok06
+      WORDPRESS_DB_PASSWORD: wp_kelompok06123
+    volumes:
+      - mutma_wp_data:/var/www/html
+    networks:
+      - mutma_net
 
-  volumes:
-    db_data:
-    wp_data:
+volumes:
+  mutma_db_data:
+  mutma_wp_data:
 
 networks:
-wp_net:
+  mutma_net:
