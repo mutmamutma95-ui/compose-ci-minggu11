@@ -2,7 +2,45 @@ services:
   db:
     image: mariadb:11
     container_name: touchcare_db
+uji-gagal
   wordpress:
     image: wordpress:latest
     container_name: touchcare_wp
    ports: invalid_port_format
+
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_NAME}
+      MARIADB_USER: ${DB_USER}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - touchcare_db_data:/var/lib/mysql
+    networks:
+      - touchcare_net
+
+  wordpress:
+    image: wordpress:latest
+    container_name: touchcare_wp
+    restart: unless-stopped
+    depends_on:
+      - db
+    ports:
+      - "8081:80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: ${DB_NAME}
+      WORDPRESS_DB_USER: ${DB_USER}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - touchcare_wp_data:/var/www/html
+    networks:
+      - touchcare_net
+
+volumes:
+  touchcare_db_data:
+  touchcare_wp_data:
+
+networks:
+  touchcare_net:
+ main
