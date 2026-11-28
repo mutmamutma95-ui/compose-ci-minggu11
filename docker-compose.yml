@@ -1,4 +1,4 @@
-services:
+sssservices:
   db:
     image: mariadb:11
     container_name: mutma_db
