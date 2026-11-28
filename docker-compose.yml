@@ -1,21 +1,21 @@
 services:
   db:
     image: mariadb:11
-    container_name: mutma_db
+    container_name: touchcare_db
     restart: unless-stopped
     environment:
-      MARIADB_DATABASE: wordpress_kelompok06
-      MARIADB_USER: wp_kelompok06
-      MARIADB_PASSWORD: wp_kelompok06123
-      MARIADB_ROOT_PASSWORD: rootpass123
+      MARIADB_DATABASE: ${DB_NAME}
+      MARIADB_USER: ${DB_USER}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
     volumes:
-      - mutma_db_data:/var/lib/mysql
+      - touchcare_db_data:/var/lib/mysql
     networks:
-      - mutma_net
+      - touchcare_net
 
   wordpress:
     image: wordpress:latest
-    container_name: mutma_wp
+    container_name: touchcare_wp
     restart: unless-stopped
     depends_on:
       - db
@@ -23,17 +23,17 @@ services:
       - "8081:80"
     environment:
       WORDPRESS_DB_HOST: db:3306
-      WORDPRESS_DB_NAME: wordpress_kelompok06
-      WORDPRESS_DB_USER: wp_kelompok06
-      WORDPRESS_DB_PASSWORD: wp_kelompok06123
+      WORDPRESS_DB_NAME: ${DB_NAME}
+      WORDPRESS_DB_USER: ${DB_USER}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
     volumes:
-      - mutma_wp_data:/var/www/html
+      - touchcare_wp_data:/var/www/html
     networks:
-      - mutma_net
+      - touchcare_net
 
 volumes:
-  mutma_db_data:
-  mutma_wp_data:
+  touchcare_db_data:
+  touchcare_wp_data:
 
 networks:
-  mutma_net:
+  touchcare_net:
