@@ -2,6 +2,12 @@ services:
   db:
     image: mariadb:11
     container_name: touchcare_db
+uji-gagal
+  wordpress:
+    image: wordpress:latest
+    container_name: touchcare_wp
+   ports: invalid_port_format
+
     restart: unless-stopped
     environment:
       MARIADB_DATABASE: ${DB_NAME}
@@ -37,3 +43,4 @@ volumes:
 
 networks:
   touchcare_net:
+ main
